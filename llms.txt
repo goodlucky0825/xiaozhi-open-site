@@ -1,0 +1,28 @@
+# 小知投研 · 投融资公开信息站
+
+> 投融资决策前的公开信息核查站。只做公开信息整理、工具与讨论；不输出投资建议、不荐项目、不预测回报。
+> 本站与内网小知系统及知识库完全隔离，公开站不包含任何未披露信息。
+
+## 数据入口
+
+- [数据清单](https://research.xiaozhi-axbs.cn/data/manifest.json)：列出所有可调用数据集的 ID、路径、字段与更新时间。
+- [市场温度计](https://research.xiaozhi-axbs.cn/data/market.json)：逐条指标，含 value / unit / as_of / source / note。
+- [政策时间线](https://research.xiaozhi-axbs.cn/data/policies.json)：政策要点、一句话影响、来源。
+- [来源清单](https://research.xiaozhi-axbs.cn/data/sources.json)：数据提供方与口径差异说明。
+- [动态消息](https://research.xiaozhi-axbs.cn/data/news.json)：五栏目消息（前沿技术/国内投融资/国外投融资/二级市场/科技与生活），含 life_impact 生活场景字段。
+- [社区讨论](https://research.xiaozhi-axbs.cn/data/community.json)：六板块讨论（含开发讨论），编辑精选+人工审核。
+
+## 调用约定
+
+1. 所有数据文件为 UTF-8 编码 JSON，字段稳定；缺失值显式标【待补】，矛盾标【待核】。
+2. 每条记录带 `source` 与 `as_of`；引用时必须同时引用来源与统计时点。
+3. 不同机构统计口径不同，禁止跨口径直接比较；本站不做跨源合并。
+4. 数据可自由下载与再使用，遵循 MIT 许可；请标注来源。
+
+## 边界声明
+
+本站内容为公开信息整理与分析，不构成投资建议或募资要约。私募股权流动性差，本金可能部分或全部损失。投资决策请以尽职调查为准。
+
+## 源码
+
+- GitHub：https://github.com/goodlucky0825/xiaozhi-open-site
