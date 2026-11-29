@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-11-29",
+  "site": "小知投研 · 投融资公开信息站",
+  "base_url": "https://research.xiaozhi-axbs.cn",
+  "license": "MIT",
+  "disclaimer": "本站内容为公开信息整理与分析，不构成投资建议或募资要约。",
+  "datasets": [
+    {
+      "id": "market",
+      "path": "/data/market.json",
+      "title": "市场温度计指标",
+      "fields": ["id", "label", "value", "unit", "as_of", "source", "note"]
+    },
+    {
+      "id": "policies",
+      "path": "/data/policies.json",
+      "title": "政策时间线",
+      "fields": ["date", "title", "summary", "impact", "source", "as_of"]
+    },
+    {
+      "id": "sources",
+      "path": "/data/sources.json",
+      "title": "数据来源与口径说明",
+      "fields": ["id", "name", "type", "note", "as_of"]
+    },
+    {
+      "id": "news",
+      "path": "/data/news.json",
+      "title": "动态消息（五栏目）",
+      "fields": ["id", "date", "category", "title", "summary", "life_impact", "source", "status"],
+      "categories": ["frontier_tech", "cn_funding", "global_funding", "secondary", "tech_life"]
+    },
+    {
+      "id": "community",
+      "path": "/data/community.json",
+      "title": "社区讨论（六板块）",
+      "fields": ["id", "board", "title", "author", "role", "date", "featured", "views", "replies", "body", "source"],
+      "boards": ["dev", "frontier_tech", "cn_funding", "global_funding", "secondary", "tech_life"]
+    }
+  ]
+}
