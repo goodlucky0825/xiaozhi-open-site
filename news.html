@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="动态消息：前沿技术、国内投融资、国外投融资、二级市场、科技与生活。公开信息，逐条标来源与时点。">
+<title>动态消息 · 小知投研</title>
+<link rel="stylesheet" href="./assets/common.css">
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="logo"><i></i>小知投研 <span style="font-size:11px;font-weight:400;opacity:.7">公开信息站</span></div>
+  <nav class="nav">
+    <a href="./index.html">首页</a>
+    <a href="./news.html" class="on">动态消息</a>
+    <a href="./community.html">社区讨论</a>
+    <a href="./index.html#data">开放数据</a>
+    <a href="./index.html#risk" class="cta">融资避坑</a>
+  </nav>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <h1>动态消息</h1>
+  <p>五个栏目：前沿技术、国内投融资、国外投融资、二级市场、科技与生活。每条消息标注来源与统计时点；演示条目明确标记，正式上线须经人工审核。</p>
+  <div class="bounds"><span>◈</span><span><b>科技与生活</b>栏目聚焦技术落地到具体生活：它改变了谁的什么日常，且需要什么证据才可信。</span></div>
+</div></div>
+
+<div class="wrap">
+<section>
+  <div class="sec-head"><h2>按栏目筛选</h2><span id="count"></span></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="news-list" id="list"></div>
+</section>
+</div>
+
+<footer>
+  小知投研 · 投融资公开信息站 ｜ 域名 research.xiaozhi-axbs.cn ｜ 与内网小知系统及知识库完全隔离<br>
+  数据接口：<a href="./data/news.json" style="color:var(--brand2)">/data/news.json</a> ｜ 本站内容为公开信息整理，<b>不构成投资建议</b>。市场有风险，投资需谨慎。
+</footer>
+
+<script>
+var CATEGORIES=[
+ {id:"all",name:"全部"},
+ {id:"frontier_tech",name:"前沿技术"},
+ {id:"cn_funding",name:"国内投融资"},
+ {id:"global_funding",name:"国外投融资"},
+ {id:"secondary",name:"二级市场"},
+ {id:"tech_life",name:"科技与生活"}
+];
+var FALLBACK={as_of:"2026-11-29",note:"演示数据：正式上线须替换为经人工审核的采集结果。",items:[
+ {id:"N-2026-0001",date:"2026-11-28",category:"tech_life",title:"合成生物学发酵产物进入日化供应链",summary:"公开报道显示，生物基表面活性剂在洗涤用品中的应用比例提升，消费者对成分表的关注度上升。",life_impact:"与普通家庭的关系：日化成分表出现更多生物基标识；实际成本与效果差异仍需独立检测数据验证。",source:"公开行业媒体与上市公司公告【演示条目】",status:"demo"},
+ {id:"N-2026-0002",date:"2026-11-27",category:"cn_funding",title:"半导体设备赛道融资事件聚合（演示）",summary:"本周公开披露的半导体相关融资事件按轮次聚合，早期事件占比高。",life_impact:"",source:"清科研究中心、执中 ZERONE 公开口径【演示条目】",status:"demo"},
+ {id:"N-2026-0003",date:"2026-11-26",category:"frontier_tech",title:"期刊论文：蛋白质设计模型的实验验证进展",summary:"结构生物学期刊近期刊发多篇关于蛋白质设计模型实验验证的研究，关注可复现性与湿实验成本。",life_impact:"",source:"公开学术期刊摘要【演示条目】",status:"demo"},
+ {id:"N-2026-0004",date:"2026-11-25",category:"global_funding",title:"海外一级市场：早期轮次估值口径差异",summary:"海外媒体报道的融资估值与数据库口径存在差异，本站仅按原文转述并保留来源。",life_impact:"",source:"海外公开媒体【演示条目】",status:"demo"},
+ {id:"N-2026-0005",date:"2026-11-24",category:"secondary",title:"A股半导体板块指数区间表现（复用既有数据）",summary:"半导体行业指数 2025 年全年涨幅与 2026 年初至今表现，数据来自本站既有的 AkShare 实测采集。",life_impact:"",source:"本站 research_data.json（AkShare 实测，2026-11-27 截止）",status:"verified"},
+ {id:"N-2026-0006",date:"2026-11-23",category:"tech_life",title:"本地模型推理进入消费级设备：实际体验与边界",summary:"开源模型在端侧设备的可用性提升，讨论聚焦响应速度、隐私与耗电之间的取舍。",life_impact:"与普通家庭的关系：离线可用的 AI 助手逐步可行；是否需要仍取决于具体使用场景。",source:"公开技术社区与厂商文档【演示条目】",status:"demo"}
+]};
+var DATA=FALLBACK, current="all";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function catName(id){for(var i=0;i<CATEGORIES.length;i++){if(CATEGORIES[i].id===id)return CATEGORIES[i].name}return id}
+function render(){
+  var tabs=document.getElementById("tabs");tabs.innerHTML="";
+  CATEGORIES.forEach(function(c){
+    var b=document.createElement("button");b.className="tab"+(c.id===current?" on":"");b.textContent=c.name;
+    b.onclick=function(){current=c.id;render()};tabs.appendChild(b);
+  });
+  var items=DATA.items.filter(function(it){return current==="all"||it.category===current});
+  document.getElementById("count").textContent="共 "+items.length+" 条 · 统计时点 "+(DATA.as_of||"—");
+  var list=document.getElementById("list");list.innerHTML="";
+  items.forEach(function(it){
+    var d=document.createElement("div");d.className="card news-item";
+    var badge='<span class="badge '+(it.status||"demo")+'">'+(it.status==="verified"?"已核验":"演示")+"</span>";
+    var life=it.life_impact?'<div class="life">◈ 生活场景：'+esc(it.life_impact)+"</div>":"";
+    d.innerHTML='<div class="news-meta"><span class="cat '+esc(it.category)+'">'+esc(catName(it.category))+'</span><span class="news-date">'+esc(it.date)+"</span>"+badge+"</div>"+
+      "<h3>"+esc(it.title)+"</h3><p>"+esc(it.summary)+"</p>"+life+
+      '<div class="src">来源：'+esc(it.source)+(it.as_of?" ｜ 时点："+esc(it.as_of):"")+"</div>";
+    list.appendChild(d);
+  });
+}
+fetch("./data/news.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.items){DATA=j;render()}}).catch(function(){render()});
+render();
+</script>
+</body>
+</html>
