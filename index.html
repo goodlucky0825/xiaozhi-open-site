@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="投融资决策前的公开信息核查站。不做撮合、不卖数据、不承诺结果，只用公开可验证的信息。">
+<title>小知投研 · 投融资公开信息站</title>
+<script src="./vendor/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f7f9fb;--card:#fff;--line:#e3e9ef;--ink:#182634;--ink2:#4f6072;--mute:#8b9aa9;--brand:#174e6b;--brand2:#2b7a78;--gold:#b89120;--red:#c0392b;--green:#1e8449}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:14px}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.top{background:var(--brand);color:#fff}
+.top .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.logo i{width:9px;height:9px;background:var(--gold);border-radius:2px;display:inline-block;transform:rotate(45deg)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{font-size:13px;padding:8px 13px;border-radius:6px;color:#d6e8ee;transition:.15s}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav a.cta{background:var(--gold);color:#1a2634;font-weight:650;margin-left:8px}
+@media(max-width:760px){.nav a:not(.cta){display:none}}
+.hero{background:linear-gradient(135deg,#174e6b,#2b7a78);color:#fff;padding:52px 0 46px}
+.hero h1{font-size:30px;font-weight:700;letter-spacing:-.4px;margin-bottom:12px}
+.hero p{font-size:15px;color:#d8ebec;max-width:660px}
+.hero .bounds{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:9px 14px;font-size:12.5px;color:#eaf5f5}
+.hero .bounds b{color:#ffe08a}
+section{padding:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:19px;font-weight:700;color:var(--brand)}
+.sec-head span{font-size:12px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 6px rgba(23,78,107,.04)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{padding:18px 16px;text-align:center}
+.stat .v{font-size:27px;font-weight:750;letter-spacing:-.5px;line-height:1.2}
+.stat .l{font-size:12px;color:var(--ink2);margin-top:7px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.chart-card{padding:16px 18px}
+.chart{height:240px;width:100%}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mod{padding:20px 22px;display:block;transition:.15s;border-left:3px solid var(--brand2)}
+.mod:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(23,78,107,.09)}
+.mod h3{font-size:16px;color:var(--brand);margin-bottom:7px}
+.mod p{font-size:12.5px;color:var(--ink2);line-height:1.65}
+.mod .arrow{float:right;color:var(--brand2);font-size:18px}
+@media(max-width:700px){.mods{grid-template-columns:1fr}}
+.risks{padding:6px 22px}
+.risk{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:15px 0;border-bottom:1px dashed var(--line)}
+.risk:last-child{border-bottom:none}
+.risk .k{font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:5px;height:24px;display:flex;align-items:center;justify-content:center;align-self:start}
+.risk h4{font-size:14px;font-weight:650;margin-bottom:4px}
+.risk p{font-size:12.5px;color:var(--ink2)}
+@media(max-width:600px){.risk{grid-template-columns:1fr;gap:8px}.risk .k{justify-self:start;padding:0 10px}}
+.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.data-item{padding:18px 20px;display:block;transition:.15s}
+.data-item:hover{border-color:var(--brand2)}
+.data-item h3{font-size:14px;color:var(--brand);margin-bottom:5px;font-family:ui-monospace,Consolas,monospace}
+.data-item p{font-size:12px;color:var(--ink2)}
+@media(max-width:760px){.data-grid{grid-template-columns:1fr}}
+.tool{background:var(--brand);color:#fff;border-radius:10px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.tool h3{font-size:18px;margin-bottom:6px}
+.tool p{font-size:13px;color:#cfe4e8}
+.tool a{background:var(--gold);color:#1a2634;font-weight:700;font-size:13px;padding:11px 22px;border-radius:6px;white-space:nowrap}
+@media(max-width:650px){.tool{flex-direction:column;align-items:flex-start}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:11.5px;padding:24px 0 34px;text-align:center;line-height:1.9}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="logo"><i></i>小知投研 <span style="font-size:11px;font-weight:400;opacity:.7">公开信息站</span></div>
+  <nav class="nav">
+    <a href="./index.html">首页</a>
+    <a href="./news.html">动态消息</a>
+    <a href="./community.html">社区讨论</a>
+    <a href="#risk">融资避坑</a>
+    <a href="#org">机构档案</a>
+    <a href="#data">开放数据</a>
+    <a href="#tool" class="cta">融资自检</a>
+  </nav>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <h1>投融资决策前的公开信息核查站</h1>
+  <p>不做撮合、不卖数据、不承诺结果。只用公开可验证的信息，帮你看清市场行情、识别机构真伪、避开已知的坑。</p>
+  <div class="bounds"><span>◈</span><span>本站所有数据均来自 <b>公开披露信息</b>，不含未披露交易。投资决策请以尽职调查为准。</span></div>
+</div></div>
+
+<div class="wrap">
+
+<section id="market">
+  <div class="sec-head"><h2>市场温度计</h2><span>现在到底是什么行情 · 统计口径见数据文件</span></div>
+  <div class="stats">
+    <div class="card stat"><div class="v" style="color:var(--red)">&gt;95%</div><div class="l">BP 淘汰率<br>周均 80–100 份，进周会 &lt;5 份</div></div>
+    <div class="card stat"><div class="v" style="color:var(--red)">6–12 月</div><div class="l">当前融资周期<br>此前约 3 个月</div></div>
+    <div class="card stat"><div class="v" style="color:var(--brand2)">66.8%</div><div class="l">早期投资事件占比<br>2025 年创五年新高</div></div>
+    <div class="card stat"><div class="v" style="color:var(--gold)">2,000 万</div><div class="l">单笔融资中位数<br>平均数 6,200 万</div></div>
+  </div>
+  <div class="charts">
+    <div class="card chart-card"><div id="c1" class="chart"></div></div>
+    <div class="card chart-card"><div id="c2" class="chart"></div></div>
+  </div>
+</section>
+
+<section id="mods">
+  <div class="sec-head"><h2>四个模块</h2><span>从最迫切的问题开始</span></div>
+  <div class="mods">
+    <a class="card mod" href="#risk"><span class="arrow">→</span><h3>融资避坑 · 知识库</h3><p>收费模式对照、五类常见陷阱、对赌与回购条款红线、BP 高频硬伤、证据留存清单。零数据依赖，直接命中不可逆损失。</p></a>
+    <a class="card mod" href="#org"><span class="arrow">→</span><h3>机构档案 · 查机构</h3><p>只看一个问题：这家机构现在到底在不在出手。近 12 月公开出手次数、赛道与阶段偏好、金额区间、动态时间线。</p></a>
+    <a class="card mod" href="#market"><span class="arrow">→</span><h3>数据看板 · 查行情</h3><p>融资事件趋势、轮次分布、平均与中位单笔金额、赛道热度、地域分布。只做聚合统计，不涉及单个项目细节。</p></a>
+    <a class="card mod" href="#policy"><span class="arrow">→</span><h3>政策地图 · 查规则</h3><p>返投松绑、信披新规、54 号文等政策时间线，每条给一句话影响与原文链接。政策文本本身公开。</p></a>
+  </div>
+</section>
+
+<section id="updates">
+  <div class="sec-head"><h2>持续更新</h2><span>动态消息与社区讨论</span></div>
+  <div class="mods">
+    <a class="card mod" href="./news.html"><span class="arrow">→</span><h3>动态消息 · 五个栏目</h3><p>前沿技术、国内投融资、国外投融资、二级市场、科技与生活。每条标来源与时点；"科技与生活"聚焦技术如何落到具体日常。</p></a>
+    <a class="card mod" href="./community.html"><span class="arrow">→</span><h3>社区讨论 · 投资人与创业者</h3><p>参考股吧板块分区、集思录严谨审核、雪球话题作者结构；开发讨论、前沿技术、投融资、科技生活六板块，编辑精选+人工审核。</p></a>
+  </div>
+</section>
+
+<section id="risk">
+  <div class="sec-head"><h2>最新避坑提示</h2><span>来自公开报道与监管提示</span></div>
+  <div class="card risks">
+    <div class="risk"><div class="k">陷阱 01</div><div><h4>承诺"一定能融到资"的机构，风险高于前置收费本身</h4><p>律师提示：不少平台采用"卖铲子"模式，只卖服务、合同不写融资承诺，法律上难以认定责任。反而直接打包票的机构更需警惕。</p></div></div>
+    <div class="risk"><div class="k">条款红线</div><div><h4>对赌 + 回购 + 个人连带担保，是长期隐患而非当期成本</h4><p>真实案例：2021 年按 8 倍 PS 融资并签"三年上市否则年化 8% 回购"，2024 年 IPO 节奏放缓后触发，创始人个人连带担保。</p></div></div>
+    <div class="risk"><div class="k">BP 硬伤</div><div><h4>把客户口头意向写成"市场已跑通"，是 B 端项目高频扣分项</h4><p>投资人看的是客户是否愿意付出不可逆成本：是否调动内部人员、打通审批、开放产线与业务数据、调配工程师共同试点。</p></div></div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="sec-head"><h2>开放数据</h2><span>可下载 · 可被大模型直接调用 · 无登录门槛</span></div>
+  <div class="data-grid">
+    <a class="card data-item" href="./data/manifest.json"><h3>/data/manifest.json</h3><p>数据清单：字段、路径、更新时间、口径。</p></a>
+    <a class="card data-item" href="./data/market.json"><h3>/data/market.json</h3><p>市场温度计指标，逐条带来源与时点。</p></a>
+    <a class="card data-item" href="./data/policies.json"><h3>/data/policies.json</h3><p>政策时间线，含一句话影响与原文出处。</p></a>
+    <a class="card data-item" href="./data/sources.json"><h3>/data/sources.json</h3><p>来源清单与口径差异说明。</p></a>
+    <a class="card data-item" href="./llms.txt"><h3>/llms.txt</h3><p>给大模型的站点说明与调用入口。</p></a>
+    <a class="card data-item" href="https://github.com/goodlucky0825/xiaozhi-open-site"><h3>GitHub 源码</h3><p>全站源码与数据，MIT 许可，可自由复用。</p></a>
+  </div>
+</section>
+
+<section id="tool">
+  <div class="tool">
+    <div><h3>不知道现在该找谁、该准备什么？</h3><p>5–8 题自检：阶段、赛道、营收、跑道月数。输出该找哪类钱、该准备哪 3 个指标、跑道是否够。无需登录，结果不保存。</p></div>
+    <a href="#tool">开始自检 →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  小知投研 · 投融资公开信息站 ｜ 域名 research.xiaozhi-axbs.cn ｜ 与内网小知系统及知识库完全隔离<br>
+  数据来源：清科研究中心、投中嘉川 CVSource、执中 ZERONE、中基协、公开媒体报道（2023–2026）。第三方口径存在差异，引用前请核对原始报告。<br>
+  本站内容为公开信息整理与分析，<b>不构成投资建议</b>。市场有风险，投资需谨慎。
+</footer>
+
+<script>
+var c1 = echarts.init(document.getElementById('c1'));
+c1.setOption({
+  title:{text:'单笔融资额：平均数 vs 中位数（万元）',left:'center',textStyle:{fontSize:13,color:'#174e6b'}},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  grid:{left:'13%',right:'8%',bottom:34,top:46},
+  xAxis:{type:'category',data:['平均数','中位数'],axisLabel:{color:'#4f6072',fontSize:12},axisLine:{lineStyle:{color:'#e3e9ef'}}},
+  yAxis:{type:'value',name:'万元',nameTextStyle:{color:'#8b9aa9',fontSize:11},splitLine:{lineStyle:{color:'#eef2f6'}},axisLabel:{color:'#8b9aa9',fontSize:11}},
+  series:[{type:'bar',barWidth:58,data:[{value:6200,itemStyle:{color:'#2b7a78'}},{value:2000,itemStyle:{color:'#b89120'}}],label:{show:true,position:'top',formatter:'{c} 万',fontSize:12,fontWeight:'bold',color:'#182634'}}]
+});
+var c2 = echarts.init(document.getElementById('c2'));
+c2.setOption({
+  title:{text:'2025 年投融资事件轮次结构',left:'center',textStyle:{fontSize:13,color:'#174e6b'}},
+  tooltip:{trigger:'item',formatter:'{b}: {d}%'},
+  legend:{bottom:2,textStyle:{color:'#4f6072',fontSize:11}},
+  series:[{type:'pie',radius:['42%','66%'],center:['50%','52%'],label:{formatter:'{b}\n{d}%',fontSize:11,color:'#182634'},data:[
+    {value:66.8,name:'早期（种子/天使/A）',itemStyle:{color:'#2b7a78'}},
+    {value:33.2,name:'中后期及其他',itemStyle:{color:'#b89120'}}
+  ]}]
+});
+window.addEventListener('resize',function(){c1.resize();c2.resize()});
+</script>
+</body>
+</html>
